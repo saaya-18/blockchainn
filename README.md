@@ -1,228 +1,154 @@
 # OpenTrace
-### Transparent Contributions. Accountable Funding. Verifiable Distributions.
-
-**Every contribution counts. Every distribution is transparent.**
+### Transaction Archaeology for Open-Source Ecosystems
+**Follow the money. Find the neglected dependency. Prove it with evidence.**
 
 [Live Demo](https://opentrace-oregon.onrender.com) | [GitHub Repository](https://github.com/expertX221/BLOCKCHAIN)
+
+Built by **Team THE CONSORTIUM** for **Clash of Commits** (IEEE RAS VIT Chennai) · Problem Statement **PS-BLK-03: Transaction Archaeology**
 
 ---
 
 ## 🌍 Overview
 
-Open-source projects depend on contributions from developers, designers, researchers, and participating organizations. However, recognizing individual contributions and distributing project funds fairly can be challenging.
+Modern software stands on open-source projects, yet funding rarely reaches the ones everything depends on. A tiny library can sit under thousands of applications while its maintainers are unpaid. Grants, treasury wallets and on-chain transfers exist, but they are scattered across GitHub, package registries, block explorers and grant portals, and nobody can easily connect them.
 
-**OpenTrace is a blockchain-powered contribution tracking and transparent fund distribution platform** designed to make this process more accountable, traceable, and efficient.
+**OpenTrace is an economic intelligence engine that traces grants, treasuries, contributors and critical dependencies across an open-source ecosystem.** It joins four evidence streams into one explorable graph and answers a question no single source can:
 
-It provides a centralized platform where organizers can register projects, manage participating organizations and developers, assess contributions, calculate proposed payouts, and execute approved distributions through MetaMask and Ethereum smart contracts.
+> *Which critical dependencies are underfunded, who is funding (or not funding) them, and what happens if their maintainers walk away?*
 
-By combining AI-assisted assessment, backend-based distribution calculations, and blockchain-based settlement, OpenTrace creates a transparent workflow from contribution assessment to fund distribution.
+Every claim in OpenTrace carries a **provenance label**, so a reader always knows whether a fact was proven on-chain, taken from a primary source, or inferred.
 
-> OpenTrace is a prototype for transparent contribution tracking and test-network payouts. It does not independently verify the accuracy of submitted contribution data.
+> OpenTrace is a hackathon prototype. It reports what its data sources say; it does not independently verify that those sources are correct.
 
-## 🎯 Problem Statement
+## 🎯 Problem Statement (PS-BLK-03)
 
-Traditional project funding and contribution management can face several challenges:
+Open-source funding is hard to audit:
 
-- **Lack of transparency:** Contributors may not have clear visibility into how funds are allocated.
-- **Unclear contribution assessment:** Evaluating individual contributions can be subjective and inconsistent.
-- **Centralized control:** Distribution decisions often depend entirely on organizers or administrators.
-- **Limited traceability:** It can be difficult to independently review how approved funds were distributed.
-- **Trust concerns:** Contributors may have limited ways to verify completed payouts.
+- **Money is invisible.** Treasury wallets and grant payouts are not linked to the repositories they are meant to support.
+- **Dependencies hide risk.** A project can be critical to the ecosystem and still receive almost nothing.
+- **Evidence is fragmented.** Repo activity, package graphs, wallet transfers and grant records live in different places.
+- **Claims are unlabeled.** It is rarely clear what is verified and what is guesswork.
 
 ## 💡 Our Solution
 
-OpenTrace addresses these challenges through a structured contribution assessment and blockchain-based distribution system.
+OpenTrace builds a traceable economic map of an ecosystem:
 
-The platform enables organizers to:
+1. **Search** any project in the ecosystem.
+2. **Import its dependency graph** to see what it relies on.
+3. **Link treasury wallets** to the project and pull their **EVM transfers**.
+4. **Trace a grant** from source to recipient to the repositories it funded.
+5. **Label every fact** with its provenance.
+6. **Surface underfunded critical dependencies** by combining importance with funding received.
+7. **Simulate a counterfactual** (what if this maintainer leaves?) to estimate maintenance risk.
+8. **Export an evidence-linked report** where each finding points back to its proof.
 
-1. Register projects and participating organizations.
-2. Maintain developer profiles and contribution records.
-3. Assess contributions and use AI-assisted analysis.
-4. Generate proposed payout distributions through a trusted backend.
-5. Review and approve distribution manifests.
-6. Execute approved payouts through MetaMask and Ethereum Sepolia smart contracts.
-7. Maintain an on-chain transaction trail for distribution activities.
+## 🏷️ Provenance Labels
+
+Every node, edge and finding in OpenTrace is tagged:
+
+| Label | Meaning | Example |
+|---|---|---|
+| **On-chain verified** | Confirmed by a blockchain transaction anyone can inspect | A treasury wallet sent 2.5 ETH to a maintainer address (tx hash shown) |
+| **Source verified** | Taken directly from a primary source such as a repo, registry or official grant record | `lodash` listed as a dependency in a `package.json` |
+| **Inferred** | Derived by OpenTrace using heuristics or matching, not directly proven | A wallet linked to a project because its ENS name matches the org |
+
+Inferred data is always visually distinct and never presented as fact.
 
 ## ⚙️ How OpenTrace Works
 
-The platform follows a six-stage workflow:
+```text
+ GitHub repos ─┐
+ Package deps ─┼─►  Evidence Normalizer  ─►  Ecosystem Graph  ─►  Analysis  ─►  Evidence Report
+ Wallet txns  ─┤     (provenance labels)     (projects, wallets,   (funding gap,
+ Grants data  ─┘                              grants, people)       risk simulation)
+```
 
-**1. Project Registration**
-
-Organizers create projects and register participating organizations and developers.
-
-**2. Contribution Assessment**
-
-Contribution information is recorded and evaluated to determine the proposed allocation for each participant.
-
-**3. AI-Assisted Analysis**
-
-A server-side Gemini integration assists with contribution analysis, providing additional intelligence to the assessment process.
-
-**4. Distribution Calculation**
-
-The Express backend calculates proposed payouts based on the submitted assessment data.
-
-**5. Approval and Blockchain Execution**
-
-The approved distribution is processed through MetaMask and the OpenTraceDistribution smart contract on Ethereum Sepolia.
-
-**6. Transparent Settlement**
-
-Blockchain transactions provide a verifiable record of the executed distributions, allowing users to inspect settlement activity on-chain.
+| Stage | What happens | Evidence source |
+|---|---|---|
+| 1. Project discovery | Search and select a project | GitHub repository data |
+| 2. Dependency import | Build the dependency graph | Package manifests / registries |
+| 3. Treasury linking | Connect treasury wallets and fetch EVM transfers | Blockchain transactions |
+| 4. Grant tracing | Follow funds from grant to recipient to repo | Grant and provenance records |
+| 5. Gap detection | Rank dependencies by criticality vs. funding | Combined graph |
+| 6. Counterfactual | Simulate loss of a maintainer and show impact | Graph + contributor data |
+| 7. Reporting | Produce a report with links to every piece of evidence | All of the above |
 
 ## ✨ Key Features
 
 | Feature | Description |
 |---|---|
-| Project Management | Register and manage multiple projects |
-| Organization Management | Record participating organizations |
-| Developer Profiles | Maintain contributor information |
-| Contribution Assessment | Record and evaluate contributions |
-| AI-Assisted Analysis | Gemini-powered contribution analysis |
-| Automated Calculations | Backend-based proposed payout calculations |
-| Manifest-Committed Payouts | Associate distributions with committed payout data |
-| MetaMask Integration | Connect wallets and authorize blockchain transactions |
-| Smart Contract Settlement | Execute approved distributions on Ethereum Sepolia |
-| Data Persistence | Local JSON storage with optional Supabase integration |
+| Project Search | Find and open any project in the ecosystem |
+| Dependency Graph | Interactive graph of what a project depends on |
+| Treasury Wallet Linking | Attach wallets to projects and view EVM transfers |
+| Grant Tracing | Follow a grant end to end across wallets and repos |
+| Provenance Labels | On-chain verified / Source verified / Inferred on every fact |
+| Underfunded Dependency Finder | Highlights critical dependencies with little or no funding |
+| Maintenance-Risk Simulation | Counterfactual: "what if this contributor leaves?" |
+| Evidence-Linked Report | Exportable report; every finding links to its source |
+| Demo Mode | Full workflow runs on bundled demo data, no backend needed |
 
-## 🔗 Blockchain Architecture
+## 🔍 Demo Walkthrough
 
-OpenTrace uses Ethereum Sepolia to demonstrate transparent and verifiable fund distribution.
+Follow this path to see the full scenario:
 
-### Smart Contracts
-
-**1. OpenTraceDistribution.sol**
-
-The primary distribution contract supports:
-
-- Distribution creation
-- Fund deposits and escrow
-- Distribution approval
-- Payout execution
-- Batch payouts
-- Distribution cancellation
-- Refunds of unused funds
-
-It uses a manifest-committed payout workflow to associate a distribution with its approved payout data.
-
-**2. OpenTraceTestToken.sol**
-
-A custom ERC-20 test token called **OTINR** is included for demonstrating token-based transactions.
-
-It is intended exclusively for test-network use and has no real monetary value.
-
-### Blockchain Workflow
-
-```text
-Project & Developer Data
-          |
-          v
-Contribution Assessment
-          |
-          v
-Backend Payout Calculation
-          |
-          v
-Distribution Manifest
-          |
-          v
-Organizer Approval
-          |
-          v
-       MetaMask
-          |
-          v
-OpenTraceDistribution.sol
-          |
-          v
-Ethereum Sepolia
-          |
-          v
-Verifiable Transactions
-```
-
-**Why blockchain?**
-
-- Provides a public record of executed transactions.
-- Reduces dependence on private payout records.
-- Enables independent inspection of on-chain settlement activity.
-- Makes distribution execution more transparent.
-
-Note: Blockchain verifies recorded transactions and contract execution, not the truthfulness of the original contribution assessments.
+1. **Search** for a project from the home screen.
+2. **Open its dependency graph** and spot the most-depended-on packages.
+3. **Open the treasury view** to see linked wallets and their EVM transfers.
+4. **Trace a grant** and watch it flow to the repositories it funded.
+5. **Check provenance labels** on each link to see what is proven vs. inferred.
+6. **Open the Underfunded Dependencies panel** to find the critical project that is missing funding.
+7. **Run the counterfactual**: remove a key maintainer and view the change in risk.
+8. **Generate the report** and follow any finding back to its evidence.
 
 ## 🛠️ Technology Stack
 
 | Layer | Technologies |
 |---|---|
-| Frontend | React 19, TypeScript, Vite |
+| Frontend | React, TypeScript, Vite |
 | Backend | Node.js, Express, TypeScript |
-| Blockchain | Solidity, Ethereum Sepolia |
-| Wallet Integration | MetaMask, ethers.js |
-| Database | Local JSON persistence, Supabase |
-| AI Integration | Google Gemini API |
-| Smart Contracts | OpenTraceDistribution, OpenTraceTestToken |
+| Blockchain data | EVM chains via ethers.js and public RPC / explorer data |
+| Data modules | GitHub repo data, package dependency data, wallet transactions, grants and provenance evidence |
+| Storage | Local JSON, optional Supabase free tier |
+| Analysis | Rule-based scoring (primary); optional free-tier LLM summaries |
+
+**Built within the challenge rules:** zero cost, free and open-source tooling only, no paid APIs, hosting or AI.
 
 ## 🏗️ Project Architecture
 
 ```text
 OpenTrace
-│
-├── Frontend
-│   ├── React Components
-│   ├── Application Views
-│   └── Reusable Hooks
-│
-├── Backend
-│   ├── Express API
-│   ├── Distribution Calculations
-│   ├── Validation
-│   └── Gemini Integration
-│
-├── Blockchain
-│   ├── OpenTraceDistribution.sol
-│   ├── OpenTraceTestToken.sol
-│   └── MetaMask Integration
-│
-├── Data Layer
-│   ├── Local JSON Store
-│   └── Optional Supabase
-│
-└── Tests
-    └── Automated Test Suite
+├── Frontend          Search, graph, treasury, grant trace, risk simulation, report
+├── Backend API       Express endpoints, one per data module
+│   ├── T1  GitHub repository data
+│   ├── T2  Package dependencies
+│   ├── T3  Blockchain transactions and wallets
+│   └── T4  Grants and provenance evidence
+├── Analysis layer    Funding-gap ranking, counterfactual simulation, report builder
+├── Data layer        Local JSON demo data, optional Supabase
+└── Tests             Automated test suite
 ```
+
+The frontend runs on **demo data first**, so every screen works before any backend is connected. Each module can then be switched to its live endpoint independently.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
+- Node.js and npm
+- (Optional) a free EVM RPC endpoint for live wallet data
+- (Optional) free Supabase project
 
-Before running OpenTrace locally, ensure you have:
-
-- Node.js and npm installed.
-- MetaMask browser extension.
-- An Ethereum Sepolia RPC connection.
-- Sepolia test ETH for blockchain transactions.
-- Optional Supabase credentials.
-- Optional Google Gemini API key.
-
-### Installation
-
-**Step 1: Clone the repository**
+### Install and run
 
 ```bash
 git clone https://github.com/expertX221/BLOCKCHAIN.git
 cd BLOCKCHAIN
-```
-
-**Step 2: Install dependencies**
-
-```bash
 npm install
+npm run dev
 ```
 
-**Step 3: Configure environment variables**
+Open `http://localhost:3000`. The app starts in **demo mode** with no configuration.
 
-Create a `.env` file using `.env.example` as a reference.
+### Environment variables (optional, for live data)
 
 ```env
 PORT=3000
@@ -231,18 +157,11 @@ APP_URL=http://localhost:3000
 SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
 
+# Optional: free-tier LLM summaries. The app works without it.
 OPEN_TRACE_GEMINI_API_KEY=
 ```
 
-Keep all secret keys on the server. Never expose service-role credentials or Gemini API keys in frontend code.
-
-**Step 4: Start the application**
-
-```bash
-npm run dev
-```
-
-The application starts using the Express backend and Vite frontend. The default development port is 3000.
+Keep all secret keys on the server and never expose them in frontend code.
 
 ## 📜 Available Commands
 
@@ -250,91 +169,39 @@ The application starts using the Express backend and Vite frontend. The default 
 |---|---|
 | `npm run dev` | Start the development server |
 | `npm run lint` | Run TypeScript checks |
-| `npm run test` | Execute automated tests |
+| `npm run test` | Run automated tests |
 | `npm run build` | Build the production frontend |
 | `npm run preview` | Preview the production build |
 
-Before deployment, run:
+## 🔐 Trust, Security and Limits
 
-```bash
-npm run lint
-npm run test
-npm run build
-```
+- Provenance labels are mandatory: nothing is shown without one.
+- Inferred links are visually separated from verified ones.
+- Browser input and any AI-generated text are treated as untrusted.
+- Secrets stay server-side.
+- Blockchain data proves a transfer happened, not why it happened or who truly controls a wallet.
+- Risk scores and counterfactuals are estimates for decision support, not predictions.
 
-## 🔐 Security and Reliability
-
-OpenTrace follows several important development practices:
-
-- Sensitive API keys remain server-side.
-- Distribution calculations and validation are handled by the backend.
-- Browser-submitted information and AI-generated outputs are treated as untrusted input.
-- Blockchain transactions require wallet authorization.
-- Contract addresses and network configurations should be verified before transactions.
-- Automated tests help identify regressions in application behavior.
-
-For production deployments, shared persistent storage and distributed rate limiting should be used instead of relying on local JSON persistence and per-process request limits.
-
-## 🧠 AI Integration
-
-OpenTrace integrates Google Gemini through a server-side API.
-
-AI-assisted analysis is designed to support the contribution assessment process.
-
-The application uses `gemini-3.5-flash-lite` by default and implements local request pacing of five requests per minute per server process.
-
-AI output is intended as decision-support information, not an independent verification of contribution authenticity or an automatic guarantee of fair payouts.
-
-## 🗄️ Data Persistence
-
-OpenTrace supports two persistence approaches:
-
-**Local JSON Storage**
-- Stores application data in `.data/opentrace-db.json`.
-- Works without configuring an external database.
-- Suitable for local development and demonstrations.
-
-**Supabase Integration**
-- Optional external database integration.
-- Uses server-side credentials.
-- Provides a foundation for shared data persistence.
-
-For multi-instance deployments, use a shared persistence layer.
+For production use, replace local JSON with shared storage and add distributed rate limiting.
 
 ## 🔮 Future Scope
 
-OpenTrace can be extended with:
+- More chains and L2 networks.
+- Automated wallet-to-project attribution with confidence scores.
+- Continuous monitoring and alerts for newly underfunded critical dependencies.
+- Funder dashboards showing the real downstream impact of a grant.
+- Community-submitted evidence with reviewer workflows.
 
-- GitHub integration for retrieving contribution activity.
-- More structured and objective contribution scoring.
-- Multi-organizer approval mechanisms.
-- Contributor dashboards with payout history.
-- Real-time distribution tracking.
-- Cross-project contributor analytics.
-- Additional blockchain network support.
-- Enhanced fraud detection and contribution verification.
+## ⚠️ Disclaimer
 
-## ⚠️ Important Disclaimer
+OpenTrace is an experimental hackathon prototype. Demo data is illustrative. Inferred relationships may be wrong. Do not rely on it for real funding decisions without independent verification.
 
-OpenTrace is an experimental prototype developed to demonstrate transparent contribution tracking and blockchain-based payout settlement.
+## 👥 Team
 
-- All blockchain demonstrations use Ethereum Sepolia.
-- OTINR is a test token with no monetary value.
-- Contribution assessments depend on submitted information.
-- AI-generated analysis may contain errors.
-- Blockchain transactions do not independently establish whether a contribution is genuine or fairly valued.
-
-Do not use the prototype to distribute real funds without appropriate security audits, operational safeguards, and legal review.
-
-## 👥 Project Information
-
-**Project:** OpenTrace  
-**Category:** Blockchain | FinTech | AI  
-**Network:** Ethereum Sepolia  
-**Purpose:** Transparent contribution tracking and fund distribution
+**Team:** THE CONSORTIUM · **Event:** Clash of Commits, IEEE RAS VIT Chennai
+**Problem Statement:** PS-BLK-03 Transaction Archaeology
+**Category:** Blockchain | Open Source | Economic Intelligence
 
 ---
 
-### Every contribution deserves recognition. Every distribution deserves transparency.
-
-**OpenTrace — Making project funding more accountable, one contribution at a time.**
+### Follow the money. Protect what everything depends on.
